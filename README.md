@@ -25,12 +25,22 @@ The site now has a build step, so update the existing Render service:
 | What | File |
 | --- | --- |
 | Every fact, link and project on the site | `src/data/content.js` |
+| Role groups (SDE / ML / Data) and which project goes where | `tracks`, `track` / `also` fields in `src/data/content.js`; flagship order in `FLAGSHIPS` in `src/components/Work.jsx` |
+| Dashboard screenshots | `public/work/` |
 | Portrait | `public/portrait.jpg` (portrait orientation, ~1200×1500). Until it exists, a monogram plate is shown. |
 | Résumé linked from the site | `public/resume.pdf` |
 | Reusable flashlight reveal | `src/components/Flashlight.jsx` |
 | “Let’s collaborate” hand, strings and glossy button | `src/components/Collaborate.jsx`, `src/components/Hand.jsx` |
 | Contact dialog | `src/components/ContactOverlay.jsx` |
 | Styles | `src/styles/global.css` |
+
+## Role links
+
+The Work section can be filtered by role, and each view has its own link to send with an application:
+
+- `/?for=sde#work` — software engineering
+- `/?for=ml#work` — machine learning & AI
+- `/?for=data#work` — data & analytics
 
 ## Motion split
 

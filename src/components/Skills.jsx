@@ -2,7 +2,9 @@ import { useRef } from 'react'
 import { gsap, useGSAP, MQ } from '../lib/gsap.js'
 import { skills } from '../data/content.js'
 
-export default function Skills() {
+export default function Skills({ track = 'all' }) {
+  // Put the groups that matter for the chosen role first.
+  const ordered = track === 'all' ? skills : [...skills].sort((a, b) => Number(b.tracks.includes(track)) - Number(a.tracks.includes(track)))
   const root = useRef(null)
 
   useGSAP(
@@ -33,12 +35,12 @@ export default function Skills() {
         </h2>
 
         <div className="sk-index" role="list">
-          {skills.map((s, i) => (
-            <div className="sk-row" role="listitem" key={s.group}>
+          {ordered.map((s, i) => (
+            <div className={`sk-row ${track !== 'all' && !s.tracks.includes(track) ? 'is-muted' : ''}`} role="listitem" key={s.group}>
               <i className="sk-row__rule" aria-hidden="true" />
               <span className="sk-row__no mono">{String(i + 1).padStart(2, '0')}</span>
               <div className="sk-row__head">
-                <h3 className="sk-row__group">{s.group}</h3>
+                <h3 className="sk-row__group">{s.group}{track !== 'all' && s.tracks.includes(track) && <em className="sk-row__rel mono">Relevant</em>}</h3>
                 <p className="sk-row__note serif">{s.note}</p>
               </div>
               <ul className="sk-row__items">

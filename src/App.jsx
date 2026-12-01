@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { LayoutGroup, MotionConfig } from 'framer-motion'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
@@ -11,7 +11,28 @@ import Collaborate from './components/Collaborate.jsx'
 import ContactOverlay from './components/ContactOverlay.jsx'
 import Footer from './components/Footer.jsx'
 
+const TRACKS = ['sde', 'ml', 'data']
+const readTrack = () => {
+  const t = new URLSearchParams(window.location.search).get('for')
+  return TRACKS.includes(t) ? t : 'all'
+}
+
 export default function App() {
+  // Which role the visitor is hiring for — shareable as /?for=sde | ml | data.
+  const [track, setTrack] = useState(readTrack)
+  const changeTrack = useCallback((t) => {
+    setTrack(t)
+    const url = new URL(window.location.href)
+    if (t === 'all') url.searchParams.delete('for')
+    else url.searchParams.set('for', t)
+    window.history.replaceState(null, '', url)
+  }, [])
+  useEffect(() => {
+    const onPop = () => setTrack(readTrack())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
   const [contactOpen, setContactOpen] = useState(false)
   const [morph, setMorph] = useState(false)
   const returnFocus = useRef(null)
@@ -37,10 +58,10 @@ export default function App() {
       <Nav onHire={(e) => openContact(e, 'nav')} />
       <main id="main">
         <Hero />
-        <Work />
+        <Work track={track} onTrack={changeTrack} />
         <About />
-        <Experience />
-        <Skills />
+        <Experience track={track} />
+        <Skills track={track} />
         <Recognition />
         <Collaborate onOpen={openContact} morphing={contactOpen && morph} />
       </main>

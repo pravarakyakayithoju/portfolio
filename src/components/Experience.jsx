@@ -2,7 +2,11 @@ import { useRef } from 'react'
 import { gsap, useGSAP, MQ } from '../lib/gsap.js'
 import { experience } from '../data/content.js'
 
-export default function Experience() {
+const TAG = { sde: 'SDE', data: 'Data', ml: 'ML' }
+
+export default function Experience({ track = 'all' }) {
+  // Dim roles that don't match the chosen track — but only if at least one does.
+  const anyMatch = experience.some((x) => x.track === track)
   const root = useRef(null)
 
   useGSAP(
@@ -37,11 +41,12 @@ export default function Experience() {
         <span className="xp__track" aria-hidden="true"><span className="xp__fill" /></span>
         <ol className="xp__list">
           {experience.map((x) => (
-            <li className="xp__item" key={x.role}>
+            <li className={`xp__item ${anyMatch && x.track !== track ? 'is-muted' : ''} ${anyMatch && x.track === track ? 'is-match' : ''}`} key={x.role}>
               <span className="xp__node" aria-hidden="true" />
               <div className="xp__meta">
                 <span className="xp__when mono">{x.when}</span>
                 <span className="xp__org mono">{x.org} · {x.where}</span>
+                <span className="xp__tag mono">{TAG[x.track]}</span>
               </div>
               <div className="xp__body">
                 <h3 className="xp__role">{x.role}</h3>
