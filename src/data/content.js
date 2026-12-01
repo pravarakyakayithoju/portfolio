@@ -13,7 +13,7 @@ export const person = {
     'I build software that works for real people on real devices — concurrent systems written from first principles, real-time pipelines from the edge to the browser, and AI products shipped to live users.',
   // Drop your photo at /public/portrait.jpg (portrait orientation, ~1200×1500).
   // Set to null to use the typographic fallback.
-  portrait: '/portrait.jpg',
+  portrait: null,
   portraitAlt: 'Portrait of Kayithoju Pravarakya',
 }
 
@@ -107,12 +107,12 @@ export const projects = [
     id: 'ipl',
     track: 'ml',
     also: ['data'],
-    figure: '0.88',
-    figureLabel: 'ROC-AUC, up from a 51% coin flip',
+    figure: '0.875',
+    figureLabel: 'ROC-AUC, up from a 51% coin flip before match-state features',
     summary: 'Live win probability from 260,000+ ball-by-ball records. Re-engineering features around in-game state took a 51% baseline to 79.1% accuracy.',
     kicker: 'Machine Learning · Data',
     title: 'IPL Win Probability Engine',
-    subtitle: 'From a coin flip to 0.88 ROC-AUC',
+    subtitle: 'From a coin flip to 0.875 ROC-AUC',
     repo: 'https://github.com/pravarakyakayithoju/ipl-win-prediction',
     // Told as a three-beat horizontal story.
     beats: [
@@ -129,7 +129,7 @@ export const projects = [
       {
         figure: '79.1%',
         label: 'The result',
-        text: '79.1% accuracy and 0.88 ROC-AUC, validated with 5-fold cross-validation.',
+        text: '79.1% accuracy and 0.875 ROC-AUC under 5-fold cross-validation, with SHAP confirming required run rate as the main driver.',
       },
     ],
     stack: ['Python', 'Scikit-learn', 'Pandas', 'Feature engineering', 'Cross-validation'],

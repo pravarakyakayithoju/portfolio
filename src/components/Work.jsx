@@ -162,7 +162,7 @@ function IplCase({ no }) {
             ))}
             <div className="ipl__panel ipl__panel--chart">
               <ChartVisual />
-              <p className="ipl__chart-cap mono"><i className="hx-rule" />79.1% accuracy · 0.88 ROC-AUC · 5-fold CV</p>
+              <p className="ipl__chart-cap mono"><i className="hx-rule" />79.1% accuracy · 0.875 ROC-AUC · 5-fold CV</p>
             </div>
           </div>
         </div>
